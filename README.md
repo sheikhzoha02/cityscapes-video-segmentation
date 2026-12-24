@@ -1,7 +1,53 @@
-# Video Semantic Segmentation
-The complex temporal relationships between frames in a video sequence are crucial for effective semantic segmentation. However, some methods have relied on processing individual frames, resulting in a lack of consideration for temporal image information, which limits segmentation performance. While state-of-the-art approaches use deep networks to address this issue, they can be challenging to train and time-consuming for large datasets such as Cityscapes used in our experiments. To overcome these limitations, we use U-nets, an encoder-decoder style model architecture containing convolution units and convLSTM bridge. We compare this approach to a ResUnet with pre-trained ResNet-18 and ResNet-34 encoders that utilizes recurrent units and preserves the original U-net's structure. Results show that the different variations of ResUnet-34 outperforms the other U-net based architecture after training. All results are further evaluated through quantitative metrics namely mIoU and mAcc, and qualitatively using GIFs creation. The  base ResUnet model achieved the lowest mIoU (24\%) during model training, while ResUnet-34 resulted in overall better mIoUs, achieving upto 32\% mIoU.
+# Cityscapes Video Segmentation
 
-**U-net architecture downsampling from 512x512 input dimension to 32x32 pixels followed by ConvLSTM cells as bridge, followed by upsampling to original dimensions.**
-![Database](image.png)
+A PyTorch project for semantic segmentation of Cityscapes video sequences.
 
+The goal is to use temporal context across frames, not only a single image. The planned architecture is a U-Net style encoder-decoder with a ConvLSTM bridge, compared against ResUNet variants with pretrained ResNet-18 and ResNet-34 encoders.
 
+## What this project studies
+
+- Cityscapes left-camera video sequences
+- 19 evaluation classes such as road, car, person, and vegetation
+- Sequential frames and skip-frame sequences
+- Metrics: mean IoU and pixel accuracy
+- Qualitative checks with segmentation maps and GIFs
+
+Reported experiment summary from the original write-up:
+
+- base ResUNet: about 24% mIoU
+- ResUNet-34 variants: up to about 32% mIoU
+
+## Repository layout
+
+| Path | Role |
+|---|---|
+| `dataset/cityscapes_video.py` | Cityscapes sequence loader and label encoding |
+| `train.py` | Training, validation, metrics, and checkpoints |
+| `test.py` | Dataset helper copied into the project root |
+| `models/model_helpers/ConvLSTM.py` | ConvLSTM cell used as the temporal bridge |
+| `models/model_helpers/` | U-Net building blocks: double conv, down, up, output conv |
+| `image.png` | Architecture diagram |
+
+## Notes
+
+| Note | Topic |
+|---|---|
+| [`notes/01-overview.md`](notes/01-overview.md) | Problem, dataset, and experiment goal |
+| [`notes/02-data-and-training.md`](notes/02-data-and-training.md) | Sequence loading, labels, loss, and metrics |
+| [`notes/03-model-architecture.md`](notes/03-model-architecture.md) | U-Net, ConvLSTM bridge, and ResUNet comparison |
+
+## Run
+
+The original training script expects Cityscapes at:
+
+```text
+/home/nfs/inf6/data/datasets/cityscapes/
+```
+
+Update that path, then run:
+
+```bash
+python train.py
+```
+
+A CUDA GPU is expected. The training loop moves batches to `cuda(0)`.
