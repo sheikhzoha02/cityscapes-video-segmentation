@@ -4,6 +4,12 @@ A PyTorch project for semantic segmentation of Cityscapes video sequences.
 
 The goal is to use temporal context across frames, not only a single image. The planned architecture is a U-Net style encoder-decoder with a ConvLSTM bridge, compared against ResUNet variants with pretrained ResNet-18 and ResNet-34 encoders.
 
+## Architecture
+
+The encoder downsamples the input frames, ConvLSTM cells carry temporal context at each scale, and the decoder upsamples back to a pixel-wise segmentation map.
+
+![U-Net with ConvLSTM bridge for Cityscapes video segmentation](image.png)
+
 ## What this project studies
 
 - Cityscapes left-camera video sequences
